@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>小手机 · 云酒馆修复版</title>
+  <meta name="description" content="外置小手机云酒馆修复版：HTTPS 安装入口，模型和聊天经自己的酒馆后端转发。">
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#0d1220;color:#e9edf8}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#25284c 0,transparent 48%),#0d1220}
+    main{width:min(960px,100%);padding:64px 24px 48px;margin:auto}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.14em;color:#aaaaff}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.03em;margin:14px 0 16px;line-height:1.25}.lead{font-size:16px;line-height:1.85;max-width:720px;color:#aeb9d0;margin:0 0 30px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}.chip{font-size:12px;background:#1c2438;border:1px solid #35415e;border-radius:999px;padding:7px 11px;color:#ccd5e8}
+    .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}.card{background:linear-gradient(145deg,#1b2437,#151c2b);border:1px solid #35405a;border-radius:18px;padding:26px;min-width:0}.wide{grid-column:1/-1}.num{font:12px/1.4 monospace;color:#aaaaff;margin-bottom:12px}h2{font-size:20px;margin:0 0 14px}p,li{font-size:14px;line-height:1.85;color:#aeb9d0}ol{padding-left:21px;margin:0 0 16px}li+li{margin-top:6px}label{display:block;font-size:12px;color:#aeb9d0;margin:16px 0 8px}textarea{width:100%;resize:vertical;min-height:96px;background:#0e1421;color:#dbddff;border:1px solid #465477;border-radius:10px;padding:13px;font:13px/1.75 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}button{border:0;border-radius:9px;background:#aaaaff;color:#11172a;padding:11px 17px;margin-top:12px;font-weight:700;font-size:13px;cursor:pointer}button:hover{background:#c2c2ff}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid #e6e6ff;outline-offset:4px}.alt{border-top:1px solid #35405a;margin-top:22px;padding-top:4px}.alt button{background:#293754;color:#e4e8f5}.note{font-size:12px;color:#929fba;margin-bottom:0}code{font:13px/1.7 ui-monospace,Consolas,monospace;color:#d0d1ff;overflow-wrap:anywhere}.line{border-bottom:1px solid #303c55;padding:10px 0}.line:last-of-type{border:0}.line b{display:block;font-size:12px;color:#939fba;font-weight:500;margin-bottom:4px}.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.node{padding:10px 13px;background:#111a2b;border:1px solid #35415e;border-radius:10px;font-size:13px;color:#d5dcee}.arrow{color:#8e91d9}.status{font-size:12px;color:#c3c7ff;min-height:20px;margin-top:10px}footer{padding-top:24px;font-size:12px;line-height:1.8;color:#8995ad}a{color:#bdbfff;text-decoration:none}a:hover{text-decoration:underline}@media(max-width:720px){main{padding-top:34px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:22px}.lead{font-size:14px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">PHONE / CLOUD EDITION · v2.1.0</div>
+    <h1>小手机，接回你的云酒馆。</h1>
+    <p class="lead">HTTPS 加载原版手机界面。模型列表和聊天交给你自己的酒馆后端转发，不再要求电脑保持本地代理运行。</p>
+    <div class="chips"><span class="chip">云酒馆</span><span class="chip">手机浏览器可用</span><span class="chip">无本地 Node.js</span><span class="chip">不收集 API Key</span></div>
+  </header>
+  <div class="grid">
+    <section class="card">
+      <div class="num">01 / 安装</div><h2>替换酒馆助手里的导入代码</h2>
+      <ol><li>在云酒馆的酒馆助手脚本库中，停用旧小手机。</li><li>新建或编辑脚本，粘贴下面这一行。</li><li>保存、启用，再刷新酒馆页面。</li></ol>
+      <label for="pages-code">GitHub Pages 入口</label>
+      <textarea id="pages-code" rows="3" readonly spellcheck="false">import 'https://dreamxyl.github.io/phone/index.cloud.js?v=2.1.0';</textarea>
+      <button type="button" data-copy="pages-code">复制安装代码</button>
+      <div class="alt"><label for="cdn-code">CDN 备用入口（与上方二选一）</label>
+        <textarea id="cdn-code" rows="3" readonly spellcheck="false">import 'https://cdn.jsdelivr.net/gh/DreamXYL/phone@v2.1.0/index.cloud.js';</textarea>
+        <button type="button" data-copy="cdn-code">复制备用代码</button>
+      </div>
+      <div id="copy-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+    <section class="card">
+      <div class="num">02 / 配置</div><h2>在小手机内填写 API</h2>
+      <div class="line"><b>API 地址</b><code>https://lr.pjzs.fun/v1</code></div>
+      <div class="line"><b>接口格式</b><code>OpenAI 兼容 / openai</code></div>
+      <div class="line"><b>API Key</b><p style="margin:0">只在你自己的小手机设置里填写。</p></div>
+      <p>点击拉取模型，从真实返回列表中选择模型，最后保存配置。主、副 API 通道分别使用自己的设置。</p>
+      <p class="note">本页没有密钥输入框，不会加载手机插件或发起 AI 请求。旧的 <code>index.tavern.js</code> 保持原样；本版入口是 <code>index.cloud.js</code>。</p>
+    </section>
+    <section class="card wide">
+      <div class="num">03 / 连接方式</div><h2>请求走你自己的云酒馆</h2>
+      <div class="flow"><span class="node">你的浏览器 / 小手机</span><span class="arrow">→</span><span class="node">你的云酒馆后端</span><span class="arrow">→</span><span class="node">你配置的 API 中转</span></div>
+      <p>GitHub Pages 和 CDN 只提供静态脚本。Key 随请求交给你自己的云酒馆，再由酒馆后端连接中转；安装包和仓库中不捆绑 Key。</p>
+      <p class="note">仍需酒馆助手及原版依赖的 Vue、lodash、YAML 等环境；AI、图片、字体和音乐仍需联网。真实用户云酒馆的完整挂载与生成尚未接入验证，具体检查结果见仓库发布说明。</p>
+    </section>
+  </div>
+  <footer>原始小手机脚本来自 <code>phone-ctn.pages.dev/index.js</code>。<a href="https://github.com/DreamXYL/phone">查看 GitHub 仓库与使用说明</a>。安装时只保留一个启用的小手机脚本。</footer>
+</main>
+<script>
+'use strict';
+document.querySelectorAll('[data-copy]').forEach(function(button){button.addEventListener('click',async function(){var field=document.getElementById(button.dataset.copy);var status=document.getElementById('copy-status');try{await navigator.clipboard.writeText(field.value);status.textContent='已复制。粘贴到你的云酒馆助手脚本库即可。'}catch(error){field.focus();field.select();status.textContent='代码已选中，请手动复制后粘贴到酒馆助手。'}})});
+</script>
+</body>
+</html>

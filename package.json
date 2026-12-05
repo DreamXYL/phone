@@ -1,0 +1,8 @@
+{
+  "name": "phone-cloud-fixed",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Cloud Tavern phone script with server-side OpenAI-compatible transport",
+  "scripts": { "build": "node build.cjs", "test": "node --test" },
+  "engines": { "node": ">=18" }
+}

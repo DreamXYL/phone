@@ -1,0 +1,20 @@
+{
+  "version": "2.1.0",
+  "original": {
+    "url": "https://phone-ctn.pages.dev/index.js",
+    "sha256": "4114f63d851b1c4b96c0be8faf629c98d90675b39027d18d9f5cc5836244581d",
+    "bytes": 3286152
+  },
+  "output": {
+    "bytes": 3293389,
+    "sha256": "cef3e21665a75782964b6ead6ad16e0affe3e409f3aa215f909c18228c0b9ced"
+  },
+  "changes": [
+    "models through Tavern status backend",
+    "chat through Tavern generate backend",
+    "no localhost dependency",
+    "inline UUID",
+    "real model IDs and concurrency checks",
+    "SSE parsing and Stop signal preserved"
+  ]
+}
